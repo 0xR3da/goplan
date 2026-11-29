@@ -2,3 +2,7 @@ data/goplan.db
 data/goplan.db-*
 data/*.tmp
 __pycache__/
+# Cloudflare: built site, D1 SQL and wrangler's local state (tools/build_cf.py, tools/d1_sql.py, wrangler dev)
+dist-cf/
+dist-d1/
+.wrangler/

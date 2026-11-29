@@ -1,0 +1,12 @@
+# GoPlan on Cloudflare Pages: the site (dist-cf/, written by tools/build_cf.py) and its API
+# (functions/api/[[path]].js, which reads and writes the D1 database bound as DB). See CLOUDFLARE.md.
+name = "goplan"
+pages_build_output_dir = "./dist-cf"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "goplan"
+# The id `npx wrangler d1 create goplan` printed for the team's account (`npx wrangler d1 list` shows it again).
+# Another account needs its own database and its own id here.
+database_id = "5da0116d-a367-4513-8098-f69269cb6a6b"
