@@ -2,6 +2,8 @@
 
 Static front-end mockup (no build step). Open `index.html` in a browser.
 
+**Live site:** https://goplan.pages.dev/
+
 - `index.html`: page shell (sign-in screen, top bar, footer)
 - `styles.css`: brand colours (from the slides), layout, accessibility modes
 - `data.js`: sample degree data: courses, requirements, the student's history, starting plan, university demand numbers
