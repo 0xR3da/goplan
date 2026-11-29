@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoPlan Website Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Lato:wght@400;700;900&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script>/* Apply the saved light/dark choice before the first paint */try{var gp=JSON.parse(localStorage.getItem("goplan-prefs")||"null");if(gp&&(gp.theme==="dark"||gp.theme==="light"))document.documentElement.dataset.theme=gp.theme}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="flowchart.css?v=19">
+<link rel="stylesheet" href="exchange.css?v=19">
+<link rel="stylesheet" href="suggest.css?v=19">
+</head>
+<body>
+
+<!-- Sign-in screen -->
+<section id="signin" class="signin" hidden>
+  <div class="signin-inner">
+    <div class="signin-copy">
+      <div class="brand brand-lg"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#route"/></svg><span>GoPlan</span></div>
+      <h1 data-i18n="signinTitle"></h1>
+      <p class="lead" data-i18n="signinLead"></p>
+    </div>
+    <div class="signin-panel">
+      <form class="signin-id" id="signin-id" novalidate>
+        <label for="sid" data-i18n="idLabel"></label>
+        <div class="sid-row">
+          <input class="sid-input" id="sid" name="email" type="email" dir="auto" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" aria-describedby="sid-err sid-hint">
+          <button class="btn btn-amber" type="submit" data-i18n="idSubmit"></button>
+        </div>
+        <p class="sid-err" id="sid-err" role="alert" hidden></p>
+        <p class="sid-hint" id="sid-hint" data-i18n="idHint"></p>
+        <div class="sid-try" id="sid-try"></div>
+      </form>
+      <div class="signin-or" aria-hidden="true"><span data-i18n="idOr"></span></div>
+      <div class="signin-actions">
+        <button class="btn btn-ms" id="btn-ms" type="button">
+          <svg viewBox="0 0 21 21" width="20" height="20" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+          <span data-i18n="signinMs"></span>
+        </button>
+      </div>
+      <p class="signin-msg" id="signin-msg" role="alert" hidden></p>
+      <p class="fine"><span data-i18n="signinNote"></span> <button class="linkish" id="btn-demo" type="button" data-i18n="idCustom"></button></p>
+    </div>
+    <div class="signin-prefs">
+        <div class="lang-switch on-dark" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">AR</button><button type="button" data-lang="fr">FR</button>
+        </div>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a7.2 7.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4 17 7M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- App shell -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#dashboard"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#route"/></svg><span>GoPlan</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#dashboard" data-route="dashboard" data-i18n="navDash"></a>
+        <a href="#planner" data-route="planner" data-i18n="navPlan"></a>
+        <a href="#university" data-route="university" data-i18n="navUni"></a>
+      </nav>
+      <div class="top-tools">
+        <div class="lang-switch on-dark" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">AR</button><button type="button" data-lang="fr">FR</button>
+        </div>
+        <button class="icon-btn theme-btn" type="button" data-theme-toggle><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a7.2 7.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4 17 7M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+        <div class="profile-wrap">
+          <button class="avatar" id="btn-profile" type="button" aria-expanded="false" aria-controls="profile-pop" aria-haspopup="true"><span aria-hidden="true">A</span><span class="sr" data-i18n="profileBtn"></span></button>
+          <div class="profile-pop" id="profile-pop" role="region" aria-label="Profile" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <footer class="foot"><span data-i18n="sample"></span><span id="db-badge" class="db-badge" hidden></span><span>GoPlan · neoCedrus Hackathon</span></footer>
+</div>
+
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="route" viewBox="0 0 32 32">
+    <path d="M9 2.5a5.5 5.5 0 0 1 5.5 5.5c0 4-5.5 9.5-5.5 9.5S3.5 12 3.5 8A5.5 5.5 0 0 1 9 2.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="9" cy="8" r="1.8" fill="currentColor"/>
+    <path d="M9 21.5h10.5a3.75 3.75 0 0 0 0-7.5H18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M9 21.5a4 4 0 0 0 0 8h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="25.5" cy="29.5" r="2.2" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<script src="config.js?v=19"></script>
+<script src="auth.js?v=19"></script>
+<script src="data.js?v=19"></script>
+<script src="programs/bscsc.js?v=19"></script>
+<script src="programs/common.js?v=19"></script>
+<script src="programs/bsems.js?v=19"></script>
+<script src="programs/bsrese.js?v=19"></script>
+<script src="programs/bsge.js?v=19"></script>
+<script src="minors.js?v=19"></script>
+<script src="students.js?v=19"></script>
+<script src="api/catalog.js"></script>
+<script src="db.js?v=19"></script>
+<script src="majors.js?v=19"></script>
+<script src="i18n.js?v=19"></script>
+<script src="exchange.js?v=19"></script>
+<script src="rules.js?v=19"></script>
+<script src="accounts.js?v=19"></script>
+<script src="flowchart.js?v=19"></script>
+<script src="app.js?v=19"></script>
+<script src="suggest.js?v=19"></script>
+<script src="wordio.js?v=19"></script>
+</body>
+</html>

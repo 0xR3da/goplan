@@ -1,0 +1,4 @@
+data/goplan.db
+data/goplan.db-*
+data/*.tmp
+__pycache__/
